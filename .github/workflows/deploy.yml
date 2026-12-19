@@ -39,9 +39,9 @@ jobs:
         env:
           VITE_PUSH_API_URL: ${{ vars.VITE_PUSH_API_URL }}
           VITE_VAPID_PUBLIC_KEY: ${{ vars.VITE_VAPID_PUBLIC_KEY }}
-        env:
-          VITE_PUSH_API_URL: ${{ vars.VITE_PUSH_API_URL }}
-          VITE_VAPID_PUBLIC_KEY: ${{ vars.VITE_VAPID_PUBLIC_KEY }}
+        # env:
+        #   VITE_PUSH_API_URL: ${{ vars.VITE_PUSH_API_URL }}
+        #   VITE_VAPID_PUBLIC_KEY: ${{ vars.VITE_VAPID_PUBLIC_KEY }}
 
       - name: Upload build artifact
         uses: actions/upload-pages-artifact@v3
