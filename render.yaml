@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: momento-push-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: momento-push-db
+          property: connectionString
+      - key: FRONTEND_ORIGIN
+        value: https://dskuzniatsou.github.io
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: VAPID_SUBJECT
+        value: mailto:admin@example.com
+      - key: PUSH_ADMIN_TOKEN
+        sync: false
+
+databases:
+  - name: momento-push-db
+    databaseName: momento_push
+    user: momento_push
